@@ -163,6 +163,7 @@ export default function PanelCarrito({
                             {item.cantidadMinimaCompra && (
                               <small>Mínimo: {item.cantidadMinimaCompra} unidades</small>
                             )}
+
                             {proximo && (
                               <small className="precio-mayorista">
                                 Llevando {proximo.cantidadMinima} u pagás{' '}
@@ -187,6 +188,17 @@ export default function PanelCarrito({
                               onClick={() => quitar(item.idProducto)}
                             >
                               Quitar
+                            </button>
+                          )}
+                          {checkout ? (
+                            <span>{item.cantidad} unidades</span>
+                          ) : (
+                            <button
+                              type="button"
+                              className="link"
+                              onClick={() => quitar(item.idProducto)}
+                            >
+                              Modificar
                             </button>
                           )}
                         </li>

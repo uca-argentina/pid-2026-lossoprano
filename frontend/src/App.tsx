@@ -838,7 +838,10 @@ function Panel({
       {/* Pestaña 'Mis compras' → Pedidos.tsx con tipo="compras" (en Pedidos, esVenta = false). */}
       {seccion === 'compras' && (
         <div key={`compras-${refreshKey}`}>
-          <Pedidos token={sesion.accessToken} tipo="compras" />
+          <Pedidos token={sesion.accessToken} tipo="compras"
+            estadoCarrito={estadoCarrito}
+            abrirCarrito={() => setCarritoAbierto(true)}
+             />
         </div>
       )}
       {/* Pestaña 'Pedidos' (solo vendedor) → el MISMO componente Pedidos.tsx con tipo="ventas" (esVenta = true). */}

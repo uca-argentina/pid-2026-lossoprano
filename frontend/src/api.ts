@@ -337,6 +337,7 @@ export const api = {
       { method: 'PATCH' },
       token,
     ),
+
   rechazarReclamo: (idReclamo: number, motivo: string, token: string) =>
     solicitud<Reclamo>(
       `/pedidos/reclamos/${idReclamo}/rechazar`,
@@ -350,6 +351,12 @@ export const api = {
       token,
     ),
   obtenerCarrito: (token: string) => solicitud<Carrito>('/carrito', {}, token),
+        repetirPedido: (idPedido: number, token: string) =>
+    solicitud<{carrito: Carrito;avisos: string[]}>(
+      `/carrito/repetir/${idPedido}/`,
+      { method: 'POST' },
+      token,
+    ),
   guardarCarrito: (
     items: Pick<ItemCarrito, 'idProducto' | 'version' | 'cantidad'>[],
     token: string,

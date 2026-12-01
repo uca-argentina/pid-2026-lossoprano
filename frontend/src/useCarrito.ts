@@ -246,6 +246,7 @@ export default function useCarrito(idCliente: number, token: string, idNegocio: 
     agregar,
     actualizarCantidad,
     quitar,
+    guardar,
     vaciar: () => guardar([]),
   };
 }

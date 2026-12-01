@@ -34,10 +34,14 @@
 //   onClick / onChange / onSubmit   eventos: qué función se ejecuta al tocar / escribir / enviar.
 // ==============================================================================
 import { ReactNode, useEffect, useState } from 'react';
+
 // api = el objeto con las llamadas al back. Los demás son TIPOS (formas de los datos).
 import { api, EstadoSuborden, Pedido, Suborden } from './api';
 // Otro componente (otro archivo .tsx) que se usa adentro de este como <Reclamos ... />.
 import Reclamos from './Reclamos';
+import PanelCarrito from './PanelCarrito';
+import useCarrito from './useCarrito';
+import CantidadCarrito from './CantidadCarrito';
 import {
   ACCIONES_COMPRADOR,
   ACCIONES_VENDEDOR,
@@ -59,9 +63,13 @@ const fecha = (valor: string) => new Date(valor).toLocaleDateString('es-AR');
 export default function Pedidos({
   token,
   tipo,
+  estadoCarrito,
+  abrirCarrito,
 }: {
   token: string;
   tipo: 'compras' | 'ventas';
+  estadoCarrito: ReturnType<typeof useCarrito>;
+  abrirCarrito?:()=>void;
 }) {
   // true si es la pantalla del vendedor (Pedidos recibidos), false si es Mis compras.
   const esVenta = tipo === 'ventas';
@@ -70,6 +78,7 @@ export default function Pedidos({
   const [vista, setVista] = useState<Vista>('activos');
   // Lista de compras. Lista → arranca en [] (vacía). <Pedido[]> = de qué tipo es.
   const [compras, setCompras] = useState<Pedido[]>([]);
+  const [checkout, setCheckout] = useState(false);
   // Lista de ventas (subórdenes recibidas).
   const [ventas, setVentas] = useState<Suborden[]>([]);
   // true mientras espera al back → muestra 'Cargando pedidos…'.
@@ -84,6 +93,15 @@ export default function Pedidos({
    * posterior a una transición.
    */
   // Pide los datos al back y los guarda en el estado. async porque usa await.
+
+    async function repetirPedido(idPedido: number) {
+    // try/catch: si el back responde error, salta al catch.
+      const resultado = await api.repetirPedido(idPedido, token);
+      console.log(resultado);
+  }
+  
+  
+
   async function cargar() {
     // try/catch: si el back responde error, salta al catch.
     try {
@@ -304,8 +322,16 @@ export default function Pedidos({
                     : 'La orden se completará cuando todas sus subórdenes estén entregadas o cerradas.'}{' '}
                   Las rechazadas o canceladas se consideran cerradas.
                 </p>
+
                 {/* Dentro de cada pedido, una tarjeta por suborden (un vendedor cada una).
                    ACÁ ADENTRO es donde agregás cosas por suborden (botones, textos) usando suborden.idSuborden, suborden.estado, etc. */}
+  {vista ==='historial' && (<button
+    type="button"
+    onClick={() => repetirPedido(pedido.idPedido)}
+  >
+    Repetir pedido
+  </button>
+)}
                 {pedido.subordenes.map((suborden) => (
                   // Una tarjeta por suborden del pedido. Mismas props que en la vista del vendedor, pero con el nombre del VENDEDOR como título.
                   <TarjetaSuborden
@@ -389,6 +415,7 @@ function TarjetaSuborden({
       <small>
         Última actualización: {new Date(suborden.actualizadoEn).toLocaleString('es-AR')}
       </small>
+    
       {/* Si hay botones de estado (prop acciones), los muestra. */}
       {acciones && acciones.length > 0 && (
         <div className="suborden-acciones">{acciones}</div>

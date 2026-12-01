@@ -170,6 +170,7 @@ function FormularioReclamo({
         { items, motivo: motivo.trim() },
         token,
       );
+      
       // Si salió bien, cierra el formulario.
       alCerrar();
     } catch (e) {
