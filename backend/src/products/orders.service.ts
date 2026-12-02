@@ -198,6 +198,8 @@ export class PedidosService {
           idNegocioComprador: cliente.idNegocio,
           nombreComprador: comprador?.nombreComercial ?? 'Comprador',
           direccionEntrega: entrega.direccionEntrega,
+          empresaTransporte: entrega.empresaTransporte ?? '',
+          numeroSeguimiento: entrega.numeroSeguimiento ?? '',
           condicionPago: entrega.condicionPago,
           items: grupo.items,
           total: importe(grupo.total),

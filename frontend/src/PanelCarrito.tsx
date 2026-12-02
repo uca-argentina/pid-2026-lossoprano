@@ -57,6 +57,7 @@ export default function PanelCarrito({
         idNegocio,
         direccionEntrega: entrega(idNegocio).direccion.trim(),
         condicionPago: entrega(idNegocio).pago,
+
       })),
       items: carrito.items.map(({ idProducto, version, cantidad }) => ({
         idProducto,

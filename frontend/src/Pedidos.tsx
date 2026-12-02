@@ -84,6 +84,9 @@ export default function Pedidos({
    * posterior a una transición.
    */
   // Pide los datos al back y los guarda en el estado. async porque usa await.
+
+
+ 
   async function cargar() {
     // try/catch: si el back responde error, salta al catch.
     try {
@@ -161,6 +164,8 @@ export default function Pedidos({
       >
         {accion.etiqueta}
       </button>
+      
+      
     ));
 
   // filter = se queda solo con los que cumplen la condición.
@@ -339,6 +344,7 @@ export default function Pedidos({
  */
 // COMPONENTE de este mismo archivo: dibuja una suborden (vendedor, estado, productos, total).
 // Props: suborden, titulo, detalle, acciones (botones) y children (lo que va entre <TarjetaSuborden> y </TarjetaSuborden>, ej: <Reclamos />).
+
 function TarjetaSuborden({
   suborden,
   titulo,
@@ -385,8 +391,18 @@ function TarjetaSuborden({
         Entrega: {suborden.direccionEntrega} · Pago:{' '}
         {/* Traduce la condición de pago a texto (utils.ts). */}
         {CONDICIONES_PAGO[suborden.condicionPago]} (simulado)
-      </small>
-      <small>
+        <label className="field">
+         <span>Registrar Transporte</span>
+                      <input
+                        form="checkout"
+                        required
+                        maxLength={255}
+                        autoComplete="transporte"
+                        value="rappi"
+                        onChange={(e) => console.log("Rappi")
+                        }
+                      />
+          </label>
         Última actualización: {new Date(suborden.actualizadoEn).toLocaleString('es-AR')}
       </small>
       {/* Si hay botones de estado (prop acciones), los muestra. */}

@@ -59,6 +59,8 @@ export type EntregaSuborden = {
   idNegocio: number;
   direccionEntrega: string;
   condicionPago: CondicionPago;
+  empresaTransporte: string;
+  numeroSeguimiento: number;
 };
 export type ConfirmacionPedido = {
   claveConfirmacion: string;

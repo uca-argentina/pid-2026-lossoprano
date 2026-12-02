@@ -36,6 +36,13 @@ export class EntregaSubordenDto {
   @IsNotEmpty()
   @MaxLength(255)
   direccionEntrega: string;
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(255)
+  empresaTransporte: string;
+  @IsInt()
+  @Min(1)
+  numeroSeguimiento: number;
   // @IsEnum: el valor tiene que ser uno del enum (CONTADO, TRANSFERENCIA, CUENTA_CORRIENTE).
   @IsEnum(CondicionPago)
   condicionPago: CondicionPago;

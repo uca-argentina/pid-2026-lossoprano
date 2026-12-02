@@ -157,6 +157,10 @@ export class Suborden {
   nombreComprador: string;
   @Column({ name: 'direccion_entrega', length: 255 })
   direccionEntrega: string;
+  @Column({ name: 'empresaTransporte', length: 255 })
+  empresaTransporte: string;
+  @Column({ name: 'numeroSeguimiento' })
+  numeroSeguimiento: number;
   @Column({ name: 'condicion_pago', type: 'varchar', length: 20 })
   condicionPago: CondicionPago;
   // Estado actual. default: arranca en PENDIENTE al crearse.
