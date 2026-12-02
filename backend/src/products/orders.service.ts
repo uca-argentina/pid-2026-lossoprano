@@ -299,7 +299,7 @@ export class PedidosService {
       // Guardar un dato: if (estado === EstadoSuborden.ENVIADA) suborden.campo = valor ?? null;  (antes del save)
 
 
-      if (estado === EstadoSuborden.ENTREGADA && ((suborden.numeroDeSeguimiento === '' || suborden.empresaDeTransporte === '') ||  (suborden.numeroDeSeguimiento === null || suborden.empresaDeTransporte === null) ) ){
+      if (estado === EstadoSuborden.ENVIADA && ((suborden.numeroDeSeguimiento === '' || suborden.empresaDeTransporte === '') ||  (suborden.numeroDeSeguimiento === null || suborden.empresaDeTransporte === null) ) ){
         throw new ConflictException("No podes entregar la suborden sin los datos de despacho ")
       }
       if (estado === EstadoSuborden.RECHAZADA || estado === EstadoSuborden.CANCELADA) {
@@ -436,6 +436,7 @@ enviarDatosDeTransporte(idSuborden: number, idNegocio: number, dto:EnviarTranspo
             throw new ConflictException('tiene que ser un numero')
           }
 
+
           if(dto.empresaDeTransporte === ''){
             throw new ConflictException('la empresa no puede estar vacia')
           }
@@ -446,7 +447,12 @@ enviarDatosDeTransporte(idSuborden: number, idNegocio: number, dto:EnviarTranspo
         where: { idSuborden },
         lock: { mode: 'pessimistic_write' },
       });
-      if(suborden){
+      if(suborden?.estado == "CANCELADA"){
+
+        throw new ConflictException("NO PODES CARGAR LOS DATOS DE DESPACHO, LA SUBORDEN ESTA CANCELADA")
+
+      }
+      if(suborden?.estado === "PREPARADA"){
       suborden.numeroDeSeguimiento = dto.numeroDeSeguimiento;
       suborden.empresaDeTransporte = dto.empresaDeTransporte;
       return repo.save(suborden)
