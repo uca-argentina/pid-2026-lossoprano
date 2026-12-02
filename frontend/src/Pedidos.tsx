@@ -140,7 +140,7 @@ export default function Pedidos({
 
   async function enviarDatosDeTransporte(idSuborden:number){
     await api.enviarDatosDeTransporte(idSuborden, { empresaDeTransporte: empresaDeTransporte, numeroDeSeguimiento: numeroDeSeguimiento },token);
-
+    cargar();
     
   }
 
@@ -254,6 +254,7 @@ export default function Pedidos({
                   token={token}
                   alActualizar={cargar}
                 />
+                
               </TarjetaSuborden>
             ))
           ))}
@@ -356,6 +357,7 @@ function TarjetaSuborden({
       <small>
         Entrega: {suborden.direccionEntrega} · Pago:{' '}
         {CONDICIONES_PAGO[suborden.condicionPago]} (simulado)
+        Empresa de transporte: {suborden?.empresaDeTransporte } numeroDeSeguimiento: {suborden.numeroDeSeguimiento}
       </small>
       <small>
         Última actualización: {new Date(suborden.actualizadoEn).toLocaleString('es-AR')}

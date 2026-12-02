@@ -173,6 +173,7 @@ export class PedidosService {
           nombreComprador: comprador?.nombreComercial ?? 'Comprador',
           direccionEntrega: entrega.direccionEntrega,
           condicionPago: entrega.condicionPago,
+          
           items: grupo.items,
           total: importe(grupo.total),
         });
@@ -296,6 +297,11 @@ export class PedidosService {
       // AYUDA (cambiarEstado): reglas nuevas al cambiar de estado van acá. parte = 'vendedor' | 'comprador'.
       // Ej: if (parte === 'comprador' && estado === EstadoSuborden.CANCELADA && Date.now() - suborden.creadoEn.getTime() > 60 * 60 * 1000) throw new ConflictException('...');
       // Guardar un dato: if (estado === EstadoSuborden.ENVIADA) suborden.campo = valor ?? null;  (antes del save)
+
+
+      if (estado === EstadoSuborden.ENTREGADA && ((suborden.numeroDeSeguimiento === '' || suborden.empresaDeTransporte === '') ||  (suborden.numeroDeSeguimiento === null || suborden.empresaDeTransporte === null) ) ){
+        throw new ConflictException("No podes entregar la suborden sin los datos de despacho ")
+      }
       if (estado === EstadoSuborden.RECHAZADA || estado === EstadoSuborden.CANCELADA) {
         // Devuelve el stock descontado al confirmar. Los productos eliminados se ignoran.
         for (const item of [...suborden.items].sort(
@@ -443,7 +449,7 @@ enviarDatosDeTransporte(idSuborden: number, idNegocio: number, dto:EnviarTranspo
       if(suborden){
       suborden.numeroDeSeguimiento = dto.numeroDeSeguimiento;
       suborden.empresaDeTransporte = dto.empresaDeTransporte;
-      await repo.save(suborden)
+      return repo.save(suborden)
       }
     })
 

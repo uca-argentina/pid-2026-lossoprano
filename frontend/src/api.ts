@@ -57,6 +57,7 @@ export type EntregaSuborden = {
   idNegocio: number;
   direccionEntrega: string;
   condicionPago: CondicionPago;
+ 
 };
 export type ConfirmacionPedido = {
   claveConfirmacion: string;
@@ -79,6 +80,8 @@ export type Suborden = {
   idNegocioComprador: number;
   nombreComprador: string;
   direccionEntrega: string;
+  numeroDeSeguimiento: string;
+  EmpresaDeTransporte: string;
   condicionPago: CondicionPago;
   estado: EstadoSuborden;
   items: LineaPedido[];
