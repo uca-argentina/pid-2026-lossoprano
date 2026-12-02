@@ -34,6 +34,7 @@ import {
 import { ConfirmarPedidoDto } from './dto/confirmar-pedido.dto';
 import { BLOQUEO_SORTEOS } from '../sweepstakes/sweepstakes.rules';
 import { ahoraSorteos } from '../sweepstakes/sweepstakes-clock';
+import { EnviarTransporteDto } from './dto/enviar-transporte.dto';
 
 const centavos = (valor: string) => BigInt(valor.replace('.', ''));
 // AYUDA: centavos('12.50') → 1250n · importe(1250n) → '12.50'. Plata siempre en centavos (BigInt).
@@ -355,6 +356,8 @@ export class PedidosService {
         throw new ConflictException('Venció el plazo para reclamar este pedido.');
       }
 
+
+
       // 4. ¿Los productos son de esta compra y las cantidades no se pasan?
       const reclamos = manager.getRepository(Reclamo);
       const anteriores = await reclamos.findBy({ idSuborden });
@@ -420,7 +423,32 @@ export class PedidosService {
       return manager.getRepository(Reclamo).save(reclamo);
     });
   }
+enviarDatosDeTransporte(idSuborden: number, idNegocio: number, dto:EnviarTransporteDto){
 
+          if (dto.numeroDeSeguimiento === '' || !Number(dto.numeroDeSeguimiento)){
+
+            throw new ConflictException('tiene que ser un numero')
+          }
+
+          if(dto.empresaDeTransporte === ''){
+            throw new ConflictException('la empresa no puede estar vacia')
+          }
+  
+        return this.db.transaction(async (manager) => {
+      const repo = manager.getRepository(Suborden);
+      const suborden = await repo.findOne({
+        where: { idSuborden },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if(suborden){
+      suborden.numeroDeSeguimiento = dto.numeroDeSeguimiento;
+      suborden.empresaDeTransporte = dto.empresaDeTransporte;
+      await repo.save(suborden)
+      }
+    })
+
+        
+      }
   /**
    * El vendedor rechaza el reclamo con un motivo obligatorio. La suborden sigue
    * entregada y no cambian montos ni stock.

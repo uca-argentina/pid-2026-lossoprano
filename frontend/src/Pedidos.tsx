@@ -38,6 +38,8 @@ export default function Pedidos({
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
   const [enCurso, setEnCurso] = useState<number | null>(null);
+  const [numeroDeSeguimiento, setNumeroDeSeguimiento] = useState('');
+  const [empresaDeTransporte, setEmpresaDeTransporte] = useState('');
   // Compras de la pestaña elegida: en curso o completadas.
   const comprasVisibles = compras.filter((pedido) =>
     vista === 'historial' ? pedido.estado === 'COMPLETADA' : pedido.estado === 'EN_CURSO',
@@ -136,6 +138,12 @@ export default function Pedidos({
     );
   }
 
+  async function enviarDatosDeTransporte(idSuborden:number){
+    await api.enviarDatosDeTransporte(idSuborden, { empresaDeTransporte: empresaDeTransporte, numeroDeSeguimiento: numeroDeSeguimiento },token);
+
+    
+  }
+
   return (
     <>
       {/* Encabezado: cambia según sea compras o ventas */}
@@ -201,6 +209,45 @@ export default function Pedidos({
                 detalle={`Pedido #${suborden.idPedido} del ${fecha(suborden.creadoEn)}`}
                 acciones={acciones(suborden, ACCIONES_VENDEDOR)}
               >
+                {suborden.estado === "PREPARADA" && (<input
+                      
+                      required
+                      value={empresaDeTransporte}
+                    maxLength={100}
+                     autoFocus
+                  placeholder="Nombre de la empresa de transporte"
+                    onChange={(evento) => setEmpresaDeTransporte(evento.target.value)}
+                       
+                    />
+
+                    
+                    
+                    
+                    
+                    ) }
+
+                    {suborden.estado === "PREPARADA" && (
+
+                    <input
+                      
+                      
+                     type="number"
+                      min="0"
+                      max="99999999"
+                      required
+                      value={numeroDeSeguimiento}
+                    maxLength={100}
+                     autoFocus
+                  placeholder="Numero de seguimiento"
+                    onChange={(evento) => setNumeroDeSeguimiento(evento.target.value)}
+                       
+                    />
+                    
+                    
+                    
+                    ) }
+
+                  {suborden.estado === "PREPARADA" && (  <button type = "button" onClick ={()=>enviarDatosDeTransporte(suborden.idSuborden)}>Enviar datos de transporte</button>)}
                 <Reclamos
                   suborden={suborden}
                   rol="vendedor"

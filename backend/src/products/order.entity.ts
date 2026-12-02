@@ -121,6 +121,10 @@ export class Suborden {
   idNegocioVendedor: number;
   @Column({ name: 'nombre_vendedor', length: 150 })
   nombreVendedor: string;
+  @Column({ name: 'numero_de_seguimiento', default: ''})
+  numeroDeSeguimiento: string;
+  @Column({ name: 'empresa_de_transporte', default: ''})
+  empresaDeTransporte: string;
   @Column({ name: 'id_negocio_comprador' })
   idNegocioComprador: number;
   @Column({ name: 'nombre_comprador', length: 150 })

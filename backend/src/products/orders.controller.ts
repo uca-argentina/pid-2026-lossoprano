@@ -20,6 +20,7 @@ import { Roles } from '../auth/roles.decorator';
 import { RolesGuard } from '../auth/roles.guard';
 import { RolCliente } from '../users/user.entity';
 import { CambiarEstadoDto, ConfirmarPedidoDto } from './dto/confirmar-pedido.dto';
+import { EnviarTransporteDto } from './dto/enviar-transporte.dto';
 import { CrearReclamoDto, RechazarReclamoDto } from './dto/reclamo.dto';
 import { PedidosService } from './orders.service';
 
@@ -62,6 +63,16 @@ export class PedidosController {
   ) {
     return this.pedidos.crearReclamo(id, req.user.idNegocio, dto);
   }
+
+ @Post('subordenes/:id/datosTransporte')
+  enviarDatosDeTransporte(
+    @Param('id', ParseIntPipe) id: number,
+    @Request() req: Solicitud,
+    @Body() dto: EnviarTransporteDto,
+  ) {
+    return this.pedidos.enviarDatosDeTransporte(id, req.user.idNegocio, dto);
+  }
+
 
   // Las tres acciones siguientes son del vendedor que recibió el reclamo.
   @Patch('reclamos/:id/aprobar')

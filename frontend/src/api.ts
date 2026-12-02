@@ -291,6 +291,24 @@ export const api = {
       { method: 'POST', body: JSON.stringify(datos) },
       token,
     ),
+
+
+
+   
+
+    enviarDatosDeTransporte: (
+    idSuborden: number,
+    datos: { empresaDeTransporte: string; numeroDeSeguimiento: string },
+    token: string,
+  ) =>
+    solicitud<Reclamo>(
+      `/pedidos/subordenes/${idSuborden}/datosTransporte`,
+      { method: 'POST', body: JSON.stringify(datos) },
+      token,
+    ),
+
+
+
   aprobarReclamo: (idReclamo: number, token: string) =>
     solicitud<Reclamo>(
       `/pedidos/reclamos/${idReclamo}/aprobar`,
