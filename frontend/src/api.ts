@@ -81,7 +81,7 @@ export type Suborden = {
   nombreComprador: string;
   direccionEntrega: string;
   numeroDeSeguimiento: string;
-  EmpresaDeTransporte: string;
+  empresaDeTransporte: string;
   condicionPago: CondicionPago;
   estado: EstadoSuborden;
   items: LineaPedido[];

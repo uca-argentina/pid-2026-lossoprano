@@ -452,6 +452,7 @@ enviarDatosDeTransporte(idSuborden: number, idNegocio: number, dto:EnviarTranspo
         throw new ConflictException("NO PODES CARGAR LOS DATOS DE DESPACHO, LA SUBORDEN ESTA CANCELADA")
 
       }
+      //SOLO HICE QUE SALTE ERRROR CON ESTADO= CANCELADA PQ ERA EL CASO DE VALIDACION PERO BUENO ES BASICAMENTE COPIAR Y PEGAR CAMBIANDO EL ESTADO PARA LOS OTROS ESTADOS
       if(suborden?.estado === "PREPARADA"){
       suborden.numeroDeSeguimiento = dto.numeroDeSeguimiento;
       suborden.empresaDeTransporte = dto.empresaDeTransporte;
